@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+/* ── Design tokens ── */
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-2: #161616;
+  --color-border: #1f1f1f;
+  --color-grid: #1a1a1a;
+  --color-grid-accent: #222222;
+  --color-axis: #2e2e2e;
+  --color-vector-a: #22d3ee;
+  --color-vector-b: #fb923c;
+  --color-projection: #6b7280;
+  --color-text: #e5e7eb;
+  --color-muted: #6b7280;
+  --color-correct: #4ade80;
+  --color-wrong: #f87171;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+}
+
+/* ── Mono utility ── */
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Sticky panel ── */
+.sticky-panel {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--color-bg);
+}
+
+.sticky-panel__canvas {
+  flex-shrink: 0;
+}
+
+.sticky-panel__caption {
+  position: absolute;
+  bottom: 3rem;
+  left: 3rem;
+}
+
+/* ── Stage captions ── */
+.stage-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stage-caption--wide {
+  max-width: 340px;
+}
+
+.caption-label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.caption-value {
+  font-size: 3.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.caption-value--dim {
+  color: var(--color-muted);
+}
+
+.caption-sub {
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  margin-top: 0.5rem;
+}
+
+.caption-question {
+  font-size: 1rem;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.prediction-choices {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.prediction-btn {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.prediction-btn:hover:not(:disabled) {
+  background: var(--color-surface-2);
+  border-color: var(--color-muted);
+}
+
+.prediction-btn--correct {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: var(--color-correct);
+  color: var(--color-correct);
+}
+
+.prediction-btn--wrong {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: var(--color-wrong);
+  color: var(--color-wrong);
+}
+
+.caption-reveal {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Sandbox ── */
+.sandbox-section {
+  min-height: 100vh;
+  padding: 4rem 3rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.sandbox-header {
+  margin-bottom: 3rem;
+}
+
+.sandbox-title {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.sandbox-subtitle {
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+.sandbox-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 280px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.sandbox-canvas-area {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Controls panel ── */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.controls-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.control-name {
+  color: var(--color-muted);
+}
+
+.control-value {
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+/* ── Slider ── */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: var(--color-vector-b);
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-text);
+  cursor: pointer;
+  border: none;
+}
+
+/* ── Toggle ── */
+.control-row--toggle {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.control-sub {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  opacity: 0.7;
+}
+
+.toggle-switch {
+  width: 36px;
+  height: 20px;
+  background: var(--color-border);
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch--on {
+  background: var(--color-vector-a);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: transform 0.2s ease;
+  display: block;
+}
+
+.toggle-switch--on .toggle-thumb {
+  transform: translateX(16px);
+}
+
+/* ── Reset button ── */
+.reset-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  align-self: flex-start;
+}
+
+.reset-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-muted);
+}
+
+/* ── Readout panel ── */
+.readout-panel {
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.readout-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.readout-table td {
+  padding: 0.35rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.readout-key {
+  color: var(--color-muted);
+  width: 40%;
+}
+
+.readout-key--dim {
+  opacity: 0.6;
+}
+
+.readout-eq {
+  color: var(--color-muted);
+  text-align: center;
+  width: 12%;
+}
+
+.readout-val {
+  color: var(--color-text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout-divider td {
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem !important;
+}
+
+.readout-insight {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.readout-insight__text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.readout-insight--cosine .readout-insight__text {
+  color: var(--color-vector-a);
+  opacity: 0.8;
+}

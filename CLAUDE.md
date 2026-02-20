@@ -78,6 +78,26 @@ This site will be used as the visual for YouTube videos — the site is the arti
 - No chart libraries — D3 only, for full interactivity control
 - Raw Three.js only if R3F abstraction becomes a blocker
 
+## Design Constraints
+
+### Lab Aesthetic
+
+Lean into an IDE/lab environment feel — it's an honest signal that the math is actually running, not pre-baked.
+
+- **Typography:** JetBrains Mono for all data readouts, axis labels, and live values
+- **Visual language:** Grid lines, coordinate axes, real-time performance monitors
+- **Honesty rule:** Every "lab" element must reflect something real. A counter showing actual computation = constraint discipline. A counter showing fake numbers because it looks credible = Prime Directive violation.
+
+### Navigation
+
+Scrollytelling is hostile to reference use. Engineers will return to specific concepts.
+
+- Implement a **Chapters nav** for instant jumping to any module
+- Use GSAP `scrollTo` to fire scroll-position state triggers even when jumping — so the Zustand store doesn't receive an undefined or stale state on arrival
+- Without this, a jumped chapter loads with a broken sandbox
+
+**The chapter list is a forcing function:** if you can't name a chapter in 2–4 words that make an engineer immediately understand what gap it addresses, the module isn't scoped correctly yet.
+
 ## Architecture Constraints
 
 ### Scroll + Sandbox

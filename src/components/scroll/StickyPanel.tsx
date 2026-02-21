@@ -13,6 +13,11 @@ export function StickyPanel() {
 
   return (
     <div className="sticky-panel">
+      <div className="sticky-panel__title">
+        <p className="module-eyebrow">prerequisites</p>
+        <h1 className="module-heading">Dot Product as Similarity</h1>
+      </div>
+
       <div className="sticky-panel__canvas">
         <VectorCanvas
           vectorA={vectorA}
@@ -32,6 +37,7 @@ export function StickyPanel() {
       >
         {scrollStage === 0 && (
           <div className="stage-caption">
+            <p className="section-label">dot product</p>
             <p className="caption-label">A · B</p>
             <p className="caption-value caption-value--dim">?</p>
           </div>

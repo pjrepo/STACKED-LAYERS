@@ -7,6 +7,7 @@ export function Stage1Caption() {
 
   return (
     <div className="stage-caption">
+      <p className="section-label">01 — direction</p>
       <p className="caption-label">A · B</p>
       <p
         className="caption-value"

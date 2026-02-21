@@ -25,6 +25,7 @@ export function Stage3Prompt() {
 
   return (
     <div className="stage-caption stage-caption--wide">
+      <p className="section-label">03 — predict</p>
       <p className="caption-question">If B doubles in length, what happens to A · B?</p>
       <div className="prediction-choices">
         {CHOICES.map((choice, i) => {

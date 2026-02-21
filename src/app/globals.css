@@ -16,6 +16,8 @@
   --color-muted: #6b7280;
   --color-correct: #4ade80;
   --color-wrong: #f87171;
+  --color-accent-violet: #a78bfa;
+  --color-accent-yellow: #facc15;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -59,10 +61,47 @@ body {
   flex-shrink: 0;
 }
 
+.sticky-panel__title {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  text-align: right;
+}
+
+.module-eyebrow {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+  opacity: 0.5;
+  margin-bottom: 0.35rem;
+}
+
+.module-heading {
+  font-size: 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
 .sticky-panel__caption {
   position: absolute;
-  bottom: 3rem;
+  top: 3rem;
   left: 3rem;
+}
+
+/* ── Section label ── */
+.section-label {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-muted);
+  opacity: 0.6;
+  margin-bottom: 0.75rem;
 }
 
 /* ── Stage captions ── */
